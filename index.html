@@ -49,7 +49,7 @@ nav a{text-decoration:none;white-space:nowrap;padding:8px 0;flex:none}
 nav a:hover,nav a:focus-visible{color:var(--acc);text-decoration:underline}
 .scroll{overflow-x:auto}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px 40px}
-.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px 30px}
+.sheets{display:grid;grid-template-columns:1fr;gap:34px;max-width:980px}
 .sheets h3{margin:0 0 6px;font-size:20px}
 table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:16px}
 th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid rgba(255,255,255,.22);vertical-align:top}
@@ -274,7 +274,7 @@ button.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <section class="band" id="cutplans">
 <div class="in">
 <h2>Three sheets of 18 mm plywood cover everything</h2>
-<p>All three sheets are 2400 × 1200, cut to these layouts with a 3 mm saw kerf allowed. Ask Bunnings to make the long rip cuts and crosscuts. They may not cut the thin 45 mm strips, which you can do at home with a circular saw and a straight edge. Hatched areas are offcuts.</p>
+<p>All three sheets are 2400 × 1200. Bunnings cuts sheets to fit your car, so each sheet gets two car cuts (dashed orange): first across, then a rip on the big piece. Every car cut lands in a gap between parts, so the shaded safe zone shows where the saw can land without damaging any part. Mark the lines with a marker before you hand the sheets over, measuring from the top-left corner, and write the sheet number on every piece. Every piece comes out under 1675 × 800, so it lies flat in a car with 1.8 m × 800 of space. Cut the exact parts at home, allowing 3 mm for the saw. Hatched areas are offcuts.</p>
 <div class="sheets" id="sheets"></div>
 <h3>Cut list, all 18 mm H3.2 plywood</h3>
 <table class="stack">
@@ -287,7 +287,7 @@ button.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <tr><td>Divider</td><td class="n">464 × 339</td><td class="n">2</td><td>Stands on the bottom, holds up the top</td></tr>
 <tr><td>Door</td><td class="n">746 × 354</td><td class="n">4</td><td>Full overlay, 3 mm gaps</td></tr>
 <tr><td>Shoe shelf</td><td class="n">721 × 440</td><td class="n">2</td><td>Module A only</td></tr>
-<tr><td>Shelf cleat</td><td class="n">440 × 45</td><td class="n">4</td><td>Module A only, from the sheet 2 offcut</td></tr>
+<tr><td>Shelf cleat</td><td class="n">440 × 45</td><td class="n">4</td><td>Module A only, from the sheet 2 small piece</td></tr>
 <tr><td>Plinth, front and back</td><td class="n">1500 × 45</td><td class="n">4</td><td>On edge, front ones set back 50</td></tr>
 <tr><td>Plinth, cross piece</td><td class="n">396 × 45</td><td class="n">6</td><td>Under each end and each divider</td></tr>
 </tbody></table>
@@ -306,7 +306,7 @@ button.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <tr><td>Side apron</td><td class="n">500 × 61</td><td class="n">6</td></tr>
 <tr><td>End apron</td><td class="n">102 × 61</td><td class="n">6</td></tr>
 </tbody></table>
-<div class="bar"><div class="lab"><b>5 m of 140×19 H3.2 pine</b><span>3 tops, then 4 lengths ripped into 61 mm strips for the aprons, about 1.5 m spare</span></div>
+<div class="bar"><div class="lab"><b>5 m of 140×19 H3.2 pine</b><span>3 tops, then 4 lengths ripped into 61 mm strips for the aprons, about 1.5 m spare. Have Bunnings cut it into 3 pieces of about 1.65 m to fit the car</span></div>
 <div class="track" id="board"></div></div>
 </div>
 <figure class="wide">
@@ -394,16 +394,32 @@ button.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <script>
 {
 const sheets=[
- {t:'Sheet 1',r:'Rip at 500, 500, then four 45 mm strips',p:[['Top',0,0,1500,500],['End',1503,0,357,482],['End',1863,0,357,482],['Top',0,503,1500,500],['End',1503,503,357,482],['End',1863,503,357,482],['Plinth',0,1006,2400,45],['Plinth',0,1054,2400,45],['Plinth',0,1102,2400,45],['Plinth',0,1150,2400,45]]},
- {t:'Sheet 2',r:'Rip at 464, 464, then cleats from the offcut',p:[['Bottom',0,0,1464,464],['Door',1467,0,746,354],['Bottom',0,467,1464,464],['Door',1467,467,746,354],['Cleat',0,940,440,45],['Cleat',443,940,440,45],['Cleat',886,940,440,45],['Cleat',1329,940,440,45]]},
- {t:'Sheet 3',r:'Rip at 357, 357, 440',p:[['Back',0,0,1464,357],['Door',1467,0,746,354],['Back',0,360,1464,357],['Door',1467,360,746,354],['Shelf',0,720,721,440],['Shelf',724,720,721,440],['Divider',1448,720,464,339],['Divider',1915,720,464,339]]}
+ {t:'Sheet 1',X:1640,Xz:[1605,1675],Y:600,Yz:[505,695],
+  pieces:'1640 × 600 (top), 1640 × 600 (top), 760 × 1200 (4 ends)',
+  p:[['Top',0,0,1500,500],['Top',0,700,1500,500],['End',1683,0,357,482],['End',2043,0,357,482],['End',1683,485,357,482],['End',2043,485,357,482]],l:[]},
+ {t:'Sheet 2',X:1625,Xz:[1605,1645],Y:696,Yz:[660,730],
+  pieces:'1625 × 696 (bottom and plinth strips), 1625 × 504 (bottom), 772 × 1200 (2 doors, cleats and cross pieces)',
+  p:[['Bottom',0,0,1464,464],['',0,467,1500,45],['',0,515,1500,45],['',0,563,1500,45],['',0,611,1500,45],['Bottom',0,736,1464,464],['Door',1654,0,746,354],['Door',1654,357,746,354],
+   ...[0,1,2,3].map(i=>['',1654+i*48,714,45,440]),...[4,5,6,7,8,9].map(i=>['',1654+i*48,714,45,396])],
+  ly:820,l:[['4 plinth strips 1500 × 45',750,556,44],['4 cleats',1750,1190,40],['6 cross pieces',2030,1190,40]]},
+ {t:'Sheet 3',X:1625,Xz:[1605,1645],Y:738,Yz:[720,755],
+  pieces:'1625 × 738 (2 backs), 1625 × 462 (2 shelves), 772 × 1200 (2 doors and 2 dividers)',
+  p:[['Back',0,0,1464,357],['Back',0,360,1464,357],['Shelf',0,760,721,440],['Shelf',724,760,721,440],['Door',1654,0,746,354],['Door',1654,357,746,354],['Divider',1654,714,339,464],['Divider',1996,714,339,464]],l:[]}
 ];
-document.getElementById('sheets').innerHTML=sheets.map((s,i)=>`<figure style="margin:0"><h3>${s.t}</h3>
-<svg viewBox="-12 -12 2424 1224" role="img" aria-label="${s.t} cutting layout">
+document.getElementById('sheets').innerHTML=sheets.map((s,i)=>`<figure style="margin:0"><h3>${s.t}: car cuts at ${s.X} across, then ${s.Y}</h3>
+<svg viewBox="-20 -150 2440 1440" role="img" aria-label="${s.t} cutting layout with car cuts at ${s.X} and ${s.Y}">
 <defs><pattern id="h${i}" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="40" stroke="currentColor" stroke-width="3" opacity=".35"/></pattern></defs>
 <rect x="0" y="0" width="2400" height="1200" fill="url(#h${i})"/><rect class="o" x="0" y="0" width="2400" height="1200"/>
-${s.p.map(([n,x,y,w,h])=>h<150?`<rect class="o f" x="${x}" y="${y}" width="${w}" height="${h}"/>`:`<rect class="o f" x="${x}" y="${y}" width="${w}" height="${h}"/><text x="${x+w/2}" y="${y+h/2-6}" text-anchor="middle" font-size="70" font-weight="600">${n}</text><text x="${x+w/2}" y="${y+h/2+62}" text-anchor="middle" font-size="54" class="dm">${w} × ${h}</text>`).join('')}
-</svg><figcaption>${s.r}, then crosscut.</figcaption></figure>`).join('');
+${s.p.map(([n,x,y,w,h])=>!n?`<rect class="o f" x="${x}" y="${y}" width="${w}" height="${h}"/>`:`<rect class="o f" x="${x}" y="${y}" width="${w}" height="${h}"/><text x="${x+w/2}" y="${y+h/2-6}" text-anchor="middle" font-size="70" font-weight="600">${n}</text><text x="${x+w/2}" y="${y+h/2+62}" text-anchor="middle" font-size="54" class="dm">${w} × ${h}</text>`).join('')}
+${s.l.map(([t,x,y,f])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${f}" font-weight="600" style="paint-order:stroke;stroke:#113a69;stroke-width:12px">${t}</text>`).join('')}
+<rect class="sh" x="${s.Xz[0]}" y="0" width="${s.Xz[1]-s.Xz[0]}" height="1200" opacity=".9"/>
+<rect class="sh" x="0" y="${s.Yz[0]}" width="${s.X}" height="${s.Yz[1]-s.Yz[0]}" opacity=".9"/>
+<line class="ac" x1="${s.X}" y1="-40" x2="${s.X}" y2="1240" stroke-width="4" stroke-dasharray="30 18" vector-effect="non-scaling-stroke"/>
+<line class="ac" x1="-20" y1="${s.Y}" x2="${s.X}" y2="${s.Y}" stroke-width="4" stroke-dasharray="30 18" vector-effect="non-scaling-stroke"/>
+<text class="at" x="${s.X}" y="-70" text-anchor="middle" font-size="64" font-weight="600">Cut 1: ${s.X} (OK ${s.Xz[0]}–${s.Xz[1]})</text>
+<text class="at" x="${s.X/2}" y="${s.ly||s.Y-(s.Yz[1]-s.Y)-14}" text-anchor="middle" font-size="58" font-weight="600" style="paint-order:stroke;stroke:#113a69;stroke-width:12px">Cut 2: ${s.Y} (OK ${s.Yz[0]}–${s.Yz[1]})</text>
+<text class="dm" x="0" y="1270" font-size="50">Measure from this corner ↖ top left. Sheet 2400 × 1200.</text>
+</svg><figcaption>You carry: ${s.pieces}. Every piece is under 1675 × 800.</figcaption></figure>`).join('');
 const board=[[500,'','Top'],[500,'','Top'],[500,'','Top'],[500,'R','Rip'],[500,'R','Rip'],[500,'R','Rip'],[500,'R','Rip']];
 document.getElementById('board').innerHTML=board.map(([w,c,l])=>`<div class="seg ${c}" style="width:${w/5000*100}%">${l}</div>`).join('');
 }

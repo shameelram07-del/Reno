@@ -29,6 +29,18 @@ Open `index.html` in a browser for the full plans: an interactive 3D model (spin
 
 Side tables, from 5 m of 140×19 H3.2 pine: 3 tops 500 × 140, 6 side aprons 500 × 61, 6 end aprons 102 × 61.
 
+## Car cuts at Bunnings
+
+Bunnings cuts sheets to fit your car. Each sheet gets two cuts, measured from the top-left corner: first across, then a rip on the big piece only. Each cut lands in a gap between parts, so the saw can land anywhere in the safe range. Every piece comes out under 1675 × 800.
+
+| Sheet | Cut 1, across | Cut 2, rip the big piece | Pieces |
+|---|---|---|---|
+| 1 | 1640 (OK 1605–1675) | 600 (OK 505–695) | 2 tops; 4 ends |
+| 2 | 1625 (OK 1605–1645) | 696 (OK 660–730) | 2 bottoms and 4 plinth strips; 2 doors, 4 cleats and 6 cross pieces |
+| 3 | 1625 (OK 1605–1645) | 738 (OK 720–755) | 2 backs; 2 shelves; 2 doors and 2 dividers |
+
+Have the 5 m pine board cut into 3 pieces of about 1.65 m. Cut the exact parts at home.
+
 ## Shopping list: $438.84
 
 ### Bunnings: $377.15
