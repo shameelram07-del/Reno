@@ -2,7 +2,7 @@
 
 Summer project: a 3 m built-in storage bench for the covered deck. Half shoe storage, half general storage, with cushions on top and three small side tables.
 
-Open `index.html` in a browser for the full plans: drawings, cut plans, shopping list and build order.
+Open `index.html` in a browser for the full plans: an interactive 3D model (spin it, hide the doors or cushions, pull it apart), drawings, cut plans, shopping list and build order.
 
 ## The bench
 

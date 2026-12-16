@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deck storage bench</title>
-<meta name="claude:search" content="Blueprint, cut plans and shopping list for a 3 m outdoor storage bench built entirely from 18 mm plywood, with shoe storage on one side and open storage on the other. Shows a front elevation, side section, box construction view, three plywood sheet cutting layouts, side tables, a priced two-shop shopping list and build order. Styled like a white-line architectural blueprint on blue; a DIY woodworking plan.">
+<meta name="claude:search" content="Blueprint, cut plans and shopping list for a 3 m outdoor storage bench built entirely from 18 mm plywood, with shoe storage on one side and open storage on the other. Shows an interactive 3D model you can rotate and pull apart, a front elevation, side section, box construction view, three plywood sheet cutting layouts, side tables, a priced two-shop shopping list and build order. Styled like a white-line architectural blueprint on blue; a DIY woodworking plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -72,6 +72,15 @@ ol.steps li::marker{font-family:"Barlow Condensed",sans-serif;font-weight:600;co
 ul{max-width:75ch;padding-left:1.2em}
 li{margin-bottom:.35em}
 .small{font-size:14px;color:var(--dim)}
+.m3d{height:clamp(320px,60vw,580px);border:1.5px solid var(--ln);position:relative;touch-action:none;background:#123f73;cursor:grab}
+.m3d canvas{display:block;width:100%;height:100%}
+#m3dmsg{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--dim);font-size:16px;text-align:center;padding:16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button.btn{font:600 17px "Barlow Condensed",sans-serif;min-height:44px;padding:0 16px;background:transparent;color:var(--ln);border:1.5px solid var(--ln);cursor:pointer}
+button.btn[aria-pressed=true]{background:var(--ln);color:var(--bg)}
+button.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#pick{font-size:17px;color:var(--ln);min-height:1.6em}
+#pick b{color:var(--acc);font-weight:600}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid rgba(255,255,255,.22)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -147,9 +156,24 @@ li{margin-bottom:.35em}
 
 <div class="band" style="padding-block:0">
 <nav class="scroll in" aria-label="Sections">
-<a href="#section">Section</a><a href="#boxes">Boxes</a><a href="#cutplans">Cut plans</a><a href="#tables">Side tables</a><a href="#shopping">Shopping list</a><a href="#build">Build order</a>
+<a href="#model">3D view</a><a href="#section">Section</a><a href="#boxes">Boxes</a><a href="#cutplans">Cut plans</a><a href="#tables">Side tables</a><a href="#shopping">Shopping list</a><a href="#build">Build order</a>
 </nav>
 </div>
+
+<section class="band" id="model">
+<div class="in">
+<h2>Turn the bench around in 3D</h2>
+<p>Drag to turn it, pinch or scroll to zoom, and tap any part to see its name and size. Hide the doors to see the plywood shoe shelves inside module A, or pull it apart to see how the pieces go together.</p>
+<div class="tools">
+<button class="btn" id="bDoors" type="button" aria-pressed="false">Hide doors</button>
+<button class="btn" id="bTop" type="button" aria-pressed="false">Hide cushions and tables</button>
+<button class="btn" id="bApart" type="button" aria-pressed="false">Pull apart</button>
+<button class="btn" id="bReset" type="button">Reset view</button>
+</div>
+<div id="m3d" class="m3d"><p id="m3dmsg">Loading the 3D model…</p></div>
+<p id="pick">Tap a part to see its name and size.</p>
+</div>
+</section>
 
 <section class="band" id="section">
 <div class="in two">
@@ -382,6 +406,107 @@ ${s.p.map(([n,x,y,w,h])=>h<150?`<rect class="o f" x="${x}" y="${y}" width="${w}"
 </svg><figcaption>${s.r}, then crosscut.</figcaption></figure>`).join('');
 const board=[[500,'','Top'],[500,'','Top'],[500,'','Top'],[500,'R','Rip'],[500,'R','Rip'],[500,'R','Rip'],[500,'R','Rip']];
 document.getElementById('board').innerHTML=board.map(([w,c,l])=>`<div class="seg ${c}" style="width:${w/5000*100}%">${l}</div>`).join('');
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const host=document.getElementById('m3d'),msg=document.getElementById('m3dmsg'),pick=document.getElementById('pick');
+if(!window.THREE||!THREE.OrbitControls){msg.textContent='The 3D model could not load. Check your connection and reload the page.';}
+else{
+const S=0.001,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x123f73);
+const cam=new THREE.PerspectiveCamera(35,1,0.01,50);
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+host.appendChild(ren.domElement);msg.remove();
+scene.add(new THREE.HemisphereLight(0xffffff,0x6b7a8f,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.65);sun.position.set(-2,4,3);scene.add(sun);
+const col={ply:0xd8b07a,shelf:0xecc996,cleat:0xe8a090,door:0x3b4148,handle:0x111111,cushion:0x5d6672,table:0xdcae6c,plinth:0xa88555,deck:0xa9aaad,wall:0xc3cfdc};
+const mats={};for(const k in col)mats[k]=new THREE.MeshLambertMaterial({color:col[k]});
+const lineMat=new THREE.LineBasicMaterial({color:0x1b1b1b,transparent:true,opacity:.45});
+const parts=[],doors=[],tops=[];
+const cx=1500,cd=250;
+function add(name,size,x0,x1,y0,y1,d0,d1,m,ex,grp){
+ const g=new THREE.BoxGeometry((x1-x0)*S,(y1-y0)*S,(d1-d0)*S);
+ const mesh=new THREE.Mesh(g,mats[m]);
+ mesh.position.set(((x0+x1)/2-cx)*S,(y0+y1)/2*S,-((d0+d1)/2-cd)*S);
+ mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),lineMat));
+ mesh.userData={name,size,base:mesh.position.clone(),ex:new THREE.Vector3(ex[0]*S,ex[1]*S,ex[2]*S)};
+ scene.add(mesh);parts.push(mesh);if(grp)grp.push(mesh);return mesh;
+}
+const L=150;
+for(const [ox,mod] of [[0,'A'],[1500,'B']]){
+ const mx=mod==='A'?-120:120,tag=mod==='A'?'module A (shoes)':'module B (storage)';
+ add('Plinth, front','1500 × 45, set back 50',ox,ox+1500,0,45,68,86,'plinth',[mx,0,0]);
+ add('Plinth, back','1500 × 45',ox,ox+1500,0,45,482,500,'plinth',[mx,0,0]);
+ for(const x of [0,741,1482])add('Plinth, cross piece','396 × 45',ox+x,ox+x+18,0,45,86,482,'plinth',[mx,0,0]);
+ add('Bottom, '+tag,'1464 × 464, drain holes',ox+18,ox+1482,45,63,18,482,'ply',[mx,L,0]);
+ add('End, '+tag,'482 × 357',ox,ox+18,45,402,18,500,'ply',[mx-160,L,0]);
+ add('End, '+tag,'482 × 357',ox+1482,ox+1500,45,402,18,500,'ply',[mx+160,L,0]);
+ add('Back, '+tag,'1464 × 357',ox+18,ox+1482,45,402,482,500,'ply',[mx,L,-260]);
+ add('Divider, '+tag,'464 × 339, holds up the top',ox+741,ox+759,63,402,18,482,'ply',[mx,L,0]);
+ add('Top, '+tag,'1500 × 500',ox,ox+1500,402,420,0,500,'ply',[mx,L+330,0]);
+ add('Door, '+tag,'746 × 354, full overlay',ox+2,ox+748,45,399,-18,0,'door',[mx,L,420],doors);
+ add('Door, '+tag,'746 × 354, full overlay',ox+752,ox+1498,45,399,-18,0,'door',[mx,L,420],doors);
+ add('Handle','160 mm black, Trade Depot',ox+684,ox+692,140,300,-40,-18,'handle',[mx,L,420],doors);
+ add('Handle','160 mm black, Trade Depot',ox+808,ox+816,140,300,-40,-18,'handle',[mx,L,420],doors);
+ if(mod==='A'){
+  add('Shoe shelf, plywood','721 × 440, 18 ply, lifts out',ox+19,ox+740,223,241,30,470,'shelf',[mx,L+40,330]);
+  add('Shoe shelf, plywood','721 × 440, 18 ply, lifts out',ox+760,ox+1481,223,241,30,470,'shelf',[mx,L+40,330]);
+  for(const x of [18,723,759,1464])add('Shelf cleat, plywood','440 × 45, top 160 above the bottom',ox+x,ox+x+18,178,223,30,470,'cleat',[mx,L,0]);
+ }
+}
+function cushion(a,b){
+ const w=(b-a)*S,d=490*S,r=40*S,bv=22*S,h=80*S;
+ const sh=new THREE.Shape(),x=-w/2+bv,y=-d/2+bv,W=w-2*bv,D=d-2*bv,R=Math.min(r,W/2);
+ sh.moveTo(x+R,y);sh.lineTo(x+W-R,y);sh.quadraticCurveTo(x+W,y,x+W,y+R);sh.lineTo(x+W,y+D-R);sh.quadraticCurveTo(x+W,y+D,x+W-R,y+D);sh.lineTo(x+R,y+D);sh.quadraticCurveTo(x,y+D,x,y+D-R);sh.lineTo(x,y+R);sh.quadraticCurveTo(x,y,x+R,y);
+ const g=new THREE.ExtrudeGeometry(sh,{depth:h-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:5,curveSegments:8});
+ g.rotateX(-Math.PI/2);g.computeBoundingBox();g.center();
+ const m=new THREE.Mesh(g,mats.cushion);
+ m.position.set(((a+b)/2-cx)*S,460*S,-(250-cd)*S);
+ m.userData={name:'Seat cushion',size:'about 640 × 500 × 80, not in the shopping list',base:m.position.clone(),ex:new THREE.Vector3(0,(L+620)*S,0)};
+ scene.add(m);parts.push(m);tops.push(m);
+}
+[[2.5,642.5],[787.5,1427.5],[1572.5,2212.5],[2357.5,2997.5]].forEach(([a,b])=>cushion(a,b));
+[645,1430,2215].forEach(a=>{
+ const t='Side table, pine',ex=[0,L+620,0];
+ add(t,'top 500 × 140, 140×19 pine',a,a+140,481,500,0,500,'table',ex,tops);
+ add(t,'side apron 500 × 61',a,a+19,420,481,0,500,'table',ex,tops);
+ add(t,'side apron 500 × 61',a+121,a+140,420,481,0,500,'table',ex,tops);
+ add(t,'end apron 102 × 61',a+19,a+121,420,481,0,19,'table',ex,tops);
+ add(t,'end apron 102 × 61',a+19,a+121,420,481,481,500,'table',ex,tops);
+});
+const deck=new THREE.Mesh(new THREE.PlaneGeometry(4.2,1.6),mats.deck);deck.rotation.x=-Math.PI/2;deck.position.set(0,-0.001,-0.05);scene.add(deck);
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(4.2,1.3),mats.wall);wall.position.set(0,0.65,-(520-cd)*S);scene.add(wall);
+for(let y=0.15;y<1.3;y+=0.15){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-2.1,y,wall.position.z+0.001),new THREE.Vector3(2.1,y,wall.position.z+0.001)]),lineMat);scene.add(l);}
+const ctl=new THREE.OrbitControls(cam,ren.domElement);
+ctl.enableDamping=true;ctl.minDistance=1;ctl.maxDistance=7;ctl.maxPolarAngle=Math.PI/2-0.03;
+const home=()=>{const k=Math.max(1,1.75/(cam.aspect||1.75));cam.position.set(1.7*k,1.25*k,2.9*k);ctl.target.set(0,0.3,0);ctl.update();};
+let apart=0,goal=0;
+const lines=[];scene.children.forEach(c=>{if(c.isLine&&!c.isLineSegments)lines.push(c)});
+const place=()=>{for(const p of parts)p.position.copy(p.userData.base).addScaledVector(p.userData.ex,apart);const w=apart<0.05;wall.visible=w;lines.forEach(l=>l.visible=w);};
+const size=()=>{const w=host.clientWidth,h=host.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+const ro=new ResizeObserver(size);ro.observe(host);size();home();
+const loop=()=>{if(apart!==goal){apart=still?goal:apart+(goal-apart)*0.12;if(Math.abs(goal-apart)<0.002)apart=goal;place();}ctl.update();ren.render(scene,cam);requestAnimationFrame(loop);};loop();
+const press=(b,on,a,z)=>{b.setAttribute('aria-pressed',on);b.textContent=on?a:z;};
+const bD=document.getElementById('bDoors'),bT=document.getElementById('bTop'),bA=document.getElementById('bApart');
+bD.addEventListener('click',()=>{const hid=bD.getAttribute('aria-pressed')!=='true';doors.forEach(m=>m.visible=!hid);press(bD,hid,'Show doors','Hide doors');});
+bT.addEventListener('click',()=>{const hid=bT.getAttribute('aria-pressed')!=='true';tops.forEach(m=>m.visible=!hid);press(bT,hid,'Show cushions and tables','Hide cushions and tables');});
+bA.addEventListener('click',()=>{const on=bA.getAttribute('aria-pressed')!=='true';goal=on?1:0;press(bA,on,'Put back together','Pull apart');});
+document.getElementById('bReset').addEventListener('click',home);
+const ray=new THREE.Raycaster(),pt=new THREE.Vector2();let down=null;
+ren.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+ren.domElement.addEventListener('pointerup',e=>{
+ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+ const r=ren.domElement.getBoundingClientRect();
+ pt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);
+ ray.setFromCamera(pt,cam);
+ const hit=ray.intersectObjects(parts.filter(p=>p.visible),false)[0];
+ if(hit){const u=hit.object.userData;pick.innerHTML='';const b=document.createElement('b');b.textContent=u.name;pick.append(b,document.createTextNode(' · '+u.size));}
+ else pick.textContent='Tap a part to see its name and size.';
+});
+}
 }
 </script>
 </body>
