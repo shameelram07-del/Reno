@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck storage bench</title>
+<meta name="claude:search" content="Blueprint, cut plans and shopping list for a 3 m outdoor storage bench built entirely from 18 mm plywood, with shoe storage on one side and open storage on the other. Shows a front elevation, side section, box construction view, three plywood sheet cutting layouts, side tables, a priced two-shop shopping list and build order. Styled like a white-line architectural blueprint on blue; a DIY woodworking plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#174a85;--deep:#113a69;--ln:#eaf2ff;--dim:#b9cbe6;--acc:#ffb4a2}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ln);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;
+ background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:24px 24px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);border-top:2px solid var(--ln);padding-top:14px}
+h3{font-size:22px;margin-top:1.2em}
+p{max-width:70ch;margin:.4em 0 .9em}
+a{color:var(--ln)}
+.lede{font-size:18px;color:var(--dim)}
+.figs{display:flex;flex-wrap:wrap;gap:10px 34px;margin:18px 0 6px}
+.figs div{font-family:"Barlow Condensed",sans-serif;font-size:15px;color:var(--dim)}
+.figs b{display:block;font-size:34px;font-weight:600;color:var(--ln);line-height:1}
+.figs .hi b{color:var(--acc)}
+figure{margin:16px 0 8px}
+figcaption{color:var(--dim);font-size:15px;margin-top:8px;max-width:80ch}
+svg{display:block;width:100%;height:auto;color:var(--ln);font-family:"Barlow Condensed",sans-serif}
+svg text{fill:var(--ln)}
+.o{fill:none;stroke:var(--ln);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.k{fill:var(--deep)}
+.f{fill:#1d5596}
+.d{stroke-dasharray:6 4}
+.hd{stroke-width:4}
+.tb{fill:rgba(255,210,125,.28)}
+.cu{fill:#4f6f97}
+.sh{fill:rgba(255,180,162,.2);stroke:var(--acc)}
+.ac{stroke:var(--acc)}
+svg .at{fill:var(--acc)}
+svg .dm{fill:var(--dim)}
+.wide{overflow-x:auto}
+.wide svg{min-width:640px}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:nowrap;padding:12px 0;border-block:1px solid rgba(255,255,255,.25);font-family:"Barlow Condensed",sans-serif;font-size:18px}
+nav a{text-decoration:none;white-space:nowrap;padding:8px 0;flex:none}
+nav a:hover,nav a:focus-visible{color:var(--acc);text-decoration:underline}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px 40px}
+.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px 30px}
+.sheets h3{margin:0 0 6px;font-size:20px}
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:16px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid rgba(255,255,255,.22);vertical-align:top}
+th{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:17px;color:var(--dim)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:8px 40px}
+.shops h3{display:flex;justify-content:space-between;gap:12px;margin-top:.4em}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;border-top:2px solid var(--ln);border-bottom:2px solid var(--ln);padding:14px 0;margin:10px 0 20px;font-family:"Barlow Condensed",sans-serif}
+.total b{font-size:44px;color:var(--acc);line-height:1}
+.total span{font-size:18px;color:var(--dim)}
+.bar .lab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-size:15px;margin:10px 0 4px}
+.bar .lab b{font-family:"Barlow Condensed",sans-serif;font-size:18px}
+.track{display:flex;height:34px;border:1.5px solid var(--ln);background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(255,255,255,.14) 6px 7px)}
+.seg{border-right:1.5px solid var(--ln);display:flex;align-items:center;justify-content:center;font:600 13px "Barlow Condensed",sans-serif;overflow:hidden;white-space:nowrap;background:rgba(255,210,125,.4)}
+.seg.R{background:rgba(255,210,125,.22)}
+ol.steps{padding-left:1.4em;max-width:75ch}
+ol.steps li{margin:0 0 .7em;padding-left:.3em}
+ol.steps li::marker{font-family:"Barlow Condensed",sans-serif;font-weight:600;color:var(--acc)}
+.note{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:14px 0;max-width:75ch}
+ul{max-width:75ch;padding-left:1.2em}
+li{margin-bottom:.35em}
+.small{font-size:14px;color:var(--dim)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid rgba(255,255,255,.22)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:12px">
+<div class="in">
+<h1>Deck storage bench</h1>
+<p class="lede">Two 1500 mm boxes made entirely from 18 mm H3.2 plywood, glued, nailed and screwed, on a plywood plinth. Module A holds about 12 pairs of shoes on two tiers about 160 mm high. Module B is open storage. All sizes are in millimetres.</p>
+<div class="figs">
+<div><b>3000</b>long</div>
+<div><b>500</b>deep</div>
+<div><b>500</b>seat height, incl. cushion</div>
+<div><b>3</b>sheets of plywood</div>
+<div class="hi"><b>$438.84</b>total, two shops</div>
+</div>
+</div>
+</header>
+
+<section class="band" id="elevation" style="padding-top:8px">
+<div class="in">
+<figure class="wide">
+<svg viewBox="0 0 3330 920" role="img" aria-label="Front view: four plywood doors in two modules under four cushions and three timber side tables, 3000 long and 500 high, on a set-back plinth">
+<line class="o" x1="60" y1="700" x2="3190" y2="700"/>
+<g font-size="52" text-anchor="middle">
+<g transform="translate(150,0)">
+<rect class="k" x="50" y="655" width="1400" height="45"/>
+<rect class="o k" x="0" y="298" width="1500" height="357"/>
+<rect class="o k" x="0" y="280" width="1500" height="18"/>
+<rect class="o f" x="2" y="301" width="746" height="354"/>
+<rect class="o f" x="752" y="301" width="746" height="354"/>
+<line class="o hd" x1="688" y1="400" x2="688" y2="560"/><line class="o hd" x1="812" y1="400" x2="812" y2="560"/>
+<text x="375" y="495">Shoes</text><text x="1125" y="495">Shoes</text>
+</g>
+<g transform="translate(1650,0)">
+<rect class="k" x="50" y="655" width="1400" height="45"/>
+<rect class="o k" x="0" y="298" width="1500" height="357"/>
+<rect class="o k" x="0" y="280" width="1500" height="18"/>
+<rect class="o f" x="2" y="301" width="746" height="354"/>
+<rect class="o f" x="752" y="301" width="746" height="354"/>
+<line class="o hd" x1="688" y1="400" x2="688" y2="560"/><line class="o hd" x1="812" y1="400" x2="812" y2="560"/>
+<text x="375" y="495">Storage</text><text x="1125" y="495">Storage</text>
+</g>
+</g>
+<rect class="o cu" x="152.5" y="200" width="640" height="80" rx="28"/>
+<rect class="o cu" x="937.5" y="200" width="640" height="80" rx="28"/>
+<rect class="o cu" x="1722.5" y="200" width="640" height="80" rx="28"/>
+<rect class="o cu" x="2507.5" y="200" width="640" height="80" rx="28"/>
+<rect class="o tb" x="795" y="200" width="140" height="80"/>
+<rect class="o tb" x="1580" y="200" width="140" height="80"/>
+<rect class="o tb" x="2365" y="200" width="140" height="80"/>
+<g font-size="40" text-anchor="middle">
+<line class="o" x1="150" y1="150" x2="3150" y2="150"/>
+<path class="o" d="M150 135v30M795 135v30M935 135v30M1580 135v30M1720 135v30M2365 135v30M2505 135v30M3150 135v30"/>
+<text x="472" y="128">645 cushion</text><text x="865" y="128" class="at">140</text><text x="1257" y="128">645</text><text x="1650" y="128" class="at">140</text><text x="2042" y="128">645</text><text x="2435" y="128" class="at">140</text><text x="2827" y="128">645</text>
+<text x="1650" y="80" class="at" font-size="36">pine side table, covers the module joint</text>
+<line class="o" x1="150" y1="770" x2="3150" y2="770"/>
+<path class="o" d="M150 755v30M1650 755v30M3150 755v30M150 845v30M3150 845v30"/>
+<text x="900" y="818">1500 · module A, shoes</text><text x="2400" y="818">1500 · module B, storage</text>
+<line class="o" x1="150" y1="860" x2="3150" y2="860"/>
+<text x="1650" y="908">3000 overall</text>
+<line class="o" x1="3215" y1="200" x2="3215" y2="700"/>
+<path class="o" d="M3200 200h30M3200 280h30M3200 655h30M3200 700h30"/>
+<g text-anchor="start"><text x="3242" y="214">500</text><text x="3242" y="294">420</text><text x="3242" y="669">45</text></g>
+<text x="210" y="748" class="dm" font-size="34" text-anchor="start">plinth, set back 50</text>
+</g>
+</svg>
+<figcaption>Front view. Doors cover the whole front and open outwards from the middle of each module. The middle side table sits over the joint between the two modules.</figcaption>
+</figure>
+</div>
+</section>
+
+<div class="band" style="padding-block:0">
+<nav class="scroll in" aria-label="Sections">
+<a href="#section">Section</a><a href="#boxes">Boxes</a><a href="#cutplans">Cut plans</a><a href="#tables">Side tables</a><a href="#shopping">Shopping list</a><a href="#build">Build order</a>
+</nav>
+</div>
+
+<section class="band" id="section">
+<div class="in two">
+<div>
+<h2>Shoes go on two tiers, each about 160 high</h2>
+<p>Inside each box there's 339 mm of clear height. In the shoe module, an 18 mm shelf on plywood cleats splits that into two tiers of about 160 mm. That fits most trainers, flats and sandals, with nothing at the door opening to get in the way.</p>
+<p>Boots and gumboots go in the storage module.</p>
+<div class="note">The back stands 20 mm off the weatherboards so the cladding can dry. Don't screw the bench to the house, and leave the heat pump room to breathe.</div>
+<table class="stack">
+<thead><tr><th>Layer</th><th>Thickness</th><th>Top at</th></tr></thead>
+<tbody>
+<tr><td>Plinth, 18 ply strips on edge</td><td class="n">45</td><td class="n">45</td></tr>
+<tr><td>Bottom, 18 ply</td><td class="n">18</td><td class="n">63</td></tr>
+<tr><td>Lower shoe tier</td><td class="n">160</td><td class="n">223</td></tr>
+<tr><td>Shelf on cleats</td><td class="n">18</td><td class="n">241</td></tr>
+<tr><td>Upper shoe tier</td><td class="n">161</td><td class="n">402</td></tr>
+<tr><td>Top, 18 ply</td><td class="n">18</td><td class="n">420</td></tr>
+<tr><td>Cushion</td><td class="n">80</td><td class="n">500</td></tr>
+</tbody></table>
+</div>
+<figure class="wide" style="margin-top:0">
+<svg viewBox="0 0 1240 712" role="img" aria-label="Side section through the shoe module showing two shoe tiers, plywood box, shelf on cleats, plinth and cushion, with the back 20 mm off the house wall">
+<defs><pattern id="wb" width="30" height="40" patternUnits="userSpaceOnUse"><path d="M0 0H30M0 39L30 33" stroke="currentColor" stroke-width="1" fill="none" opacity=".7"/></pattern></defs>
+<rect x="780" y="40" width="30" height="600" fill="url(#wb)"/><rect class="o" x="780" y="40" width="30" height="600"/>
+<line class="o" x1="120" y1="640" x2="1000" y2="640"/>
+<rect class="o d" x="346" y="595" width="396" height="45"/>
+<rect class="o k" x="328" y="595" width="18" height="45"/><rect class="o k" x="742" y="595" width="18" height="45"/>
+<rect class="o k" x="278" y="577" width="464" height="18"/>
+<rect class="o k" x="742" y="238" width="18" height="357"/>
+<rect class="o d" x="290" y="417" width="440" height="45"/>
+<rect class="o k" x="290" y="399" width="440" height="18"/>
+<rect class="o k" x="260" y="220" width="500" height="18"/>
+<rect class="o f" x="260" y="241" width="18" height="354"/>
+<rect class="o cu" x="260" y="140" width="500" height="80" rx="20"/>
+<path class="o sh" transform="translate(330,577)" d="M0 0H290V-36Q290-62 262-70L205-80Q188-102 155-102H120Q100-102 94-88L70-62Q16-54 0-30Z"/>
+<path class="o sh" transform="translate(330,399)" d="M0 0H290V-36Q290-62 262-70L205-80Q188-102 155-102H120Q100-102 94-88L70-62Q16-54 0-30Z"/>
+<g font-size="22">
+<g text-anchor="end">
+<text x="238" y="110" class="dm">above deck</text>
+<text x="238" y="147">500</text><text x="238" y="227">420</text><text x="238" y="406">241</text><text x="238" y="584">63</text>
+<text x="238" y="326" class="at">Door, 18 ply</text>
+<text x="238" y="662" class="at">Set back 50</text>
+</g>
+<path class="o" d="M245 140h13M245 220h13M245 399h13M245 577h13"/>
+<path class="o ac" d="M243 320H260M243 656L337 622"/>
+<path class="o" d="M700 180L840 160M735 229L840 205M751 320L840 280M700 408L840 370M700 440L840 420M720 586L840 510M751 618L840 565"/>
+<text x="850" y="167">Cushion, 80 thick</text>
+<text x="850" y="212">Top, 18 ply</text>
+<text x="850" y="287">Back, 18 ply</text>
+<text x="850" y="377">Shelf, 18 ply, lifts out</text>
+<text x="850" y="427">Cleat, ply offcut</text>
+<text x="850" y="517">Bottom, 18 ply, drain holes</text>
+<text x="850" y="572">Plinth, 18 ply on edge</text>
+<line class="o" x1="260" y1="672" x2="760" y2="672"/><path class="o" d="M260 662v20M760 662v20M780 662v20"/>
+<text x="510" y="702" text-anchor="middle">500 deep</text>
+<text x="805" y="702" text-anchor="middle" class="dm">20 gap</text>
+<text x="475" y="352" text-anchor="middle" class="at" font-size="20">upper tier</text>
+<text x="475" y="530" text-anchor="middle" class="at" font-size="20">lower tier</text>
+</g>
+</svg>
+<figcaption>Section through the shoe module, front on the left. Dashed parts sit behind the cut: the shelf cleat on the end panel, and a plinth cross piece.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="boxes">
+<div class="in">
+<h2>Each module is a plywood box with a divider holding up the seat</h2>
+<p>Two ends stand on the bottom, the back fits between them, and a divider in the middle stops the 1500 mm top from sagging when people sit. The box sits on a plinth of plywood strips on edge: a front strip set back 50 mm, a back strip, and cross pieces under each end and the divider. Both modules are the same, except module B has no shelves or cleats.</p>
+<figure class="wide">
+<svg viewBox="0 0 2000 570" role="img" aria-label="Front view of the shoe module with doors off: top, two ends, bottom, middle divider, shelves on cleats in both bays, and the plinth">
+<g font-size="26">
+<line class="o" x1="60" y1="520" x2="1640" y2="520"/>
+<rect class="o k" x="160" y="475" width="1400" height="45"/>
+<rect class="f" x="128" y="118" width="1464" height="339"/>
+<rect class="o k" x="110" y="100" width="1500" height="18"/>
+<rect class="o k" x="110" y="118" width="18" height="357"/><rect class="o k" x="1592" y="118" width="18" height="357"/>
+<rect class="o k" x="128" y="457" width="1464" height="18"/>
+<rect class="o k" x="851" y="118" width="18" height="339"/>
+<g class="o k ac"><rect x="128" y="297" width="18" height="45"/><rect x="833" y="297" width="18" height="45"/><rect x="869" y="297" width="18" height="45"/><rect x="1574" y="297" width="18" height="45"/></g>
+<rect class="o k" x="129" y="279" width="721" height="18"/><rect class="o k" x="870" y="279" width="721" height="18"/>
+<text x="490" y="210" text-anchor="middle" class="dm">723 clear</text><text x="1230" y="210" text-anchor="middle" class="dm">723 clear</text>
+<text x="490" y="400" text-anchor="middle" class="dm">160</text><text x="1230" y="400" text-anchor="middle" class="dm">160</text>
+<text x="860" y="555" text-anchor="middle">Divider, 464 × 339, holds up the top</text>
+<text x="1630" y="115">Top, 1500 × 500</text>
+<text x="1630" y="230">End, 482 × 357</text>
+<text x="1630" y="296" class="at">Shelf on cleats</text>
+<text x="1630" y="330" class="dm">back, 1464 × 357, behind</text>
+<text x="1630" y="472">Bottom, 1464 × 464</text>
+<text x="1630" y="508">Plinth, 45 high</text>
+</g>
+</svg>
+<figcaption>Shoe module from the front, doors off. Cleats (pink outline) are glued and nailed with their tops 160 mm above the bottom. Hinges mount on the inside of each end, and the catches go on each side of the divider.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="cutplans">
+<div class="in">
+<h2>Three sheets of 18 mm plywood cover everything</h2>
+<p>All three sheets are 2400 × 1200, cut to these layouts with a 3 mm saw kerf allowed. Ask Bunnings to make the long rip cuts and crosscuts. They may not cut the thin 45 mm strips, which you can do at home with a circular saw and a straight edge. Hatched areas are offcuts.</p>
+<div class="sheets" id="sheets"></div>
+<h3>Cut list, all 18 mm H3.2 plywood</h3>
+<table class="stack">
+<thead><tr><th>Part</th><th>Size</th><th>Qty</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Top</td><td class="n">1500 × 500</td><td class="n">2</td><td>Glued and screwed down</td></tr>
+<tr><td>End</td><td class="n">482 × 357</td><td class="n">4</td><td>From the plinth to under the top</td></tr>
+<tr><td>Bottom</td><td class="n">1464 × 464</td><td class="n">2</td><td>Between the ends, in front of the back</td></tr>
+<tr><td>Back</td><td class="n">1464 × 357</td><td class="n">2</td><td>Between the ends, stands on the plinth</td></tr>
+<tr><td>Divider</td><td class="n">464 × 339</td><td class="n">2</td><td>Stands on the bottom, holds up the top</td></tr>
+<tr><td>Door</td><td class="n">746 × 354</td><td class="n">4</td><td>Full overlay, 3 mm gaps</td></tr>
+<tr><td>Shoe shelf</td><td class="n">721 × 440</td><td class="n">2</td><td>Module A only</td></tr>
+<tr><td>Shelf cleat</td><td class="n">440 × 45</td><td class="n">4</td><td>Module A only, from the sheet 2 offcut</td></tr>
+<tr><td>Plinth, front and back</td><td class="n">1500 × 45</td><td class="n">4</td><td>On edge, front ones set back 50</td></tr>
+<tr><td>Plinth, cross piece</td><td class="n">396 × 45</td><td class="n">6</td><td>Under each end and each divider</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="band" id="tables">
+<div class="in two">
+<div>
+<h2>Three pine side tables sit level with the cushions</h2>
+<p>Each table is a small open box, 140 wide, 500 deep and 80 high, so its top lines up with the cushions. Glue the aprons under the top and fix them with the 18ga nailer. Leave the tables loose on the bench, or put a screw up through the top if they move.</p>
+<table class="stack">
+<thead><tr><th>Part</th><th>Size</th><th>Qty</th></tr></thead>
+<tbody>
+<tr><td>Top</td><td class="n">500 × 140</td><td class="n">3</td></tr>
+<tr><td>Side apron</td><td class="n">500 × 61</td><td class="n">6</td></tr>
+<tr><td>End apron</td><td class="n">102 × 61</td><td class="n">6</td></tr>
+</tbody></table>
+<div class="bar"><div class="lab"><b>5 m of 140×19 H3.2 pine</b><span>3 tops, then 4 lengths ripped into 61 mm strips for the aprons, about 1.5 m spare</span></div>
+<div class="track" id="board"></div></div>
+</div>
+<figure class="wide">
+<svg viewBox="0 0 900 230" role="img" aria-label="Side table: a 500 by 140 top on 61 mm aprons, 80 high in total">
+<g font-size="22">
+<rect class="o tb" x="40" y="60" width="500" height="19"/><rect class="o tb" x="40" y="79" width="500" height="61"/>
+<rect class="o tb" x="660" y="60" width="140" height="19"/><rect class="o tb" x="660" y="79" width="19" height="61"/><rect class="o tb" x="781" y="79" width="19" height="61"/><rect class="o tb" x="679" y="79" width="102" height="61"/>
+<text x="290" y="40" text-anchor="middle">Side view</text><text x="730" y="40" text-anchor="middle">Front view</text>
+<line class="o" x1="40" y1="170" x2="540" y2="170"/><path class="o" d="M40 160v20M540 160v20M660 160v20M800 160v20"/><line class="o" x1="660" y1="170" x2="800" y2="170"/>
+<text x="290" y="200" text-anchor="middle">500</text><text x="730" y="200" text-anchor="middle">140</text>
+<text x="555" y="107">80</text><text x="815" y="107">80</text>
+</g>
+</svg>
+<figcaption>Seal the end grain, then paint or oil the tables to match.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band" id="shopping">
+<div class="in">
+<h2>Shopping list: Bunnings and Trade Depot</h2>
+<div class="total"><b>$438.84</b><span>Bunnings $377.15 · Trade Depot $61.69</span></div>
+<div class="shops">
+<div>
+<h3><span>Bunnings</span><span>$377.15</span></h3>
+<table class="stack">
+<thead><tr><th>Item</th><th>Qty</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.bunnings.co.nz/2400-x-1200-x-18mm-h3-2-non-structural-plywood_p0170558">18 mm H3.2 non-structural plywood, 2400 × 1200</a>, cut to the plans</td><td class="n">3 × $104.00</td><td class="n">$312.00</td></tr>
+<tr><td><a href="https://www.bunnings.co.nz/140-x-19mm-radiata-merch-pine-h3-2_p0276480">140×19 H3.2 merch pine</a>, side tables</td><td class="n">5 m × $4.06</td><td class="n">$20.30</td></tr>
+<tr><td><a href="https://www.bunnings.co.nz/_p0277319">Selleys Aquadhere Exterior PVA glue, 250 ml</a></td><td class="n">1</td><td class="n">$17.00</td></tr>
+<tr><td><a href="https://www.bunnings.co.nz/building-king-16g-x-45mm-galvanised-straight-brad-nail-2000-pack_p0379653">Building King 16g × 45 mm galvanised straight brads, 2000</a></td><td class="n">1</td><td class="n">$27.85</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3><span>Trade Depot</span><span>$61.69</span></h3>
+<table class="stack">
+<thead><tr><th>Item</th><th>Qty</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td><a href="https://tradedepot.co.nz/fixworx-cabinet-hinge-concealed-s-s-np-110-full-overlay-pack-of-2/">Fixworx concealed hinge, 110° full overlay, 2-pack</a></td><td class="n">4 × $4.00</td><td class="n">$16.00</td></tr>
+<tr><td><a href="https://tradedepot.co.nz/kitchen-cabinet-handle-160mm-black/">Fixworx cabinet handle, 160 mm, black</a></td><td class="n">4 × $5.99</td><td class="n">$23.96</td></tr>
+<tr><td><a href="https://tradedepot.co.nz/tdx-stainless-steel-wood-screw-50mm/">TDX stainless wood screw, 50 mm, 10-pack</a></td><td class="n">9 × $1.97</td><td class="n">$17.73</td></tr>
+<tr><td><a href="https://tradedepot.co.nz/fixworx-magnetic-latch-catch-with-strike-white-40mm-pack-of-2/">Fixworx magnetic catch with strike, 40 mm, 2-pack</a></td><td class="n">2 × $2.00</td><td class="n">$4.00</td></tr>
+</tbody></table>
+</div>
+</div>
+<h3>Already got</h3>
+<ul>
+<li>Exterior paint, about 3 to 4 L. No primer: the first coat is thinned about 10% with water as a sealer.</li>
+<li>Drill and a 35 mm bit for the hinge cups.</li>
+<li>Ryobi ONE+ 16ga and 18ga nailers. 16ga for the boxes and plinth, 18ga for the side tables and cleats.</li>
+</ul>
+<p class="small">Cushions aren't in this list. Prices come from search results in December 2026 and may have changed, so check before you buy. The TDX screw listing doesn't give a gauge and may be thicker than 8g, so drill a pilot hole for every screw.</p>
+</div>
+</section>
+
+<section class="band" id="build">
+<div class="in">
+<h2>Build order</h2>
+<ol class="steps">
+<li><b>Get the plywood cut</b> at Bunnings from the three sheet layouts. Cut the 45 mm plinth strips and cleats at home if they won't. Label every piece in pencil.</li>
+<li><b>Seal before you assemble.</b> Give every piece a thinned first coat of paint, but keep about 20 mm bare along each glue line, because glue doesn't hold on paint. Give cut edges a second coat now.</li>
+<li><b>Build the two plinths.</b> Glue and 16ga-nail the cross pieces between the front and back strips, with the front strip set back 50 mm. Check each plinth is square: both diagonals should measure the same.</li>
+<li><b>Build each box.</b> Glue and nail the ends to the edges of the bottom, then the back between the ends behind the bottom. Nail about 15 mm in from the face so the nails stay inside the board.</li>
+<li><b>Fit the divider</b> in the middle. Glue it, then nail up through the bottom and in through the back. Check the box is square before the glue sets.</li>
+<li><b>Module A only:</b> glue and 18ga-nail the cleats to both ends and both sides of the divider, with their tops 160 mm above the bottom. Drill a few 20 mm holes in each shelf for air, then drop the shelves in.</li>
+<li><b>Drill drainage holes,</b> five or six at 20 mm, in each bay of both bottoms.</li>
+<li><b>Fix the top.</b> Glue and screw it down into the ends, back and divider, about 150 mm apart. Drill a pilot hole for every screw so the plywood edges don't split.</li>
+<li><b>Fix each box to its plinth</b> with glue and screws down through the bottom into the plinth strips.</li>
+<li><b>Paint</b> two coats on the outside faces and one inside.</li>
+<li><b>Hang the doors.</b> Drill the 35 mm hinge cups in each door, mount the hinge plates inside the ends, then adjust for a 3 mm gap. Fit the handles near the middle and the catches on each side of the divider.</li>
+<li><b>Set the modules in place</b>, 20 mm off the wall, and screw them together through the two ends that meet in the middle.</li>
+<li><b>Build and finish the side tables</b>, set them between the cushions and you're done.</li>
+</ol>
+<h3>Before you cut</h3>
+<ul>
+<li>Measure the space. If the bench has to fit between two fixed points, take 5 to 10 mm off the tops, bottoms, backs and plinth strips.</li>
+<li>The cushions are 500 deep and the inside of the boxes is 464, so they won't lie flat inside. If you want to store them in module B when it rains, order them 460 deep.</li>
+<li>Check the deck is level along the 3 m. Pack under any low spots with composite packers, not timber wedges.</li>
+<li>Shoes put away wet need air. Keep the drainage holes clear, and leave the doors open on dry days now and then.</li>
+</ul>
+</div>
+</section>
+
+<script>
+{
+const sheets=[
+ {t:'Sheet 1',r:'Rip at 500, 500, then four 45 mm strips',p:[['Top',0,0,1500,500],['End',1503,0,357,482],['End',1863,0,357,482],['Top',0,503,1500,500],['End',1503,503,357,482],['End',1863,503,357,482],['Plinth',0,1006,2400,45],['Plinth',0,1054,2400,45],['Plinth',0,1102,2400,45],['Plinth',0,1150,2400,45]]},
+ {t:'Sheet 2',r:'Rip at 464, 464, then cleats from the offcut',p:[['Bottom',0,0,1464,464],['Door',1467,0,746,354],['Bottom',0,467,1464,464],['Door',1467,467,746,354],['Cleat',0,940,440,45],['Cleat',443,940,440,45],['Cleat',886,940,440,45],['Cleat',1329,940,440,45]]},
+ {t:'Sheet 3',r:'Rip at 357, 357, 440',p:[['Back',0,0,1464,357],['Door',1467,0,746,354],['Back',0,360,1464,357],['Door',1467,360,746,354],['Shelf',0,720,721,440],['Shelf',724,720,721,440],['Divider',1448,720,464,339],['Divider',1915,720,464,339]]}
+];
+document.getElementById('sheets').innerHTML=sheets.map((s,i)=>`<figure style="margin:0"><h3>${s.t}</h3>
+<svg viewBox="-12 -12 2424 1224" role="img" aria-label="${s.t} cutting layout">
+<defs><pattern id="h${i}" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="40" stroke="currentColor" stroke-width="3" opacity=".35"/></pattern></defs>
+<rect x="0" y="0" width="2400" height="1200" fill="url(#h${i})"/><rect class="o" x="0" y="0" width="2400" height="1200"/>
+${s.p.map(([n,x,y,w,h])=>h<150?`<rect class="o f" x="${x}" y="${y}" width="${w}" height="${h}"/>`:`<rect class="o f" x="${x}" y="${y}" width="${w}" height="${h}"/><text x="${x+w/2}" y="${y+h/2-6}" text-anchor="middle" font-size="70" font-weight="600">${n}</text><text x="${x+w/2}" y="${y+h/2+62}" text-anchor="middle" font-size="54" class="dm">${w} × ${h}</text>`).join('')}
+</svg><figcaption>${s.r}, then crosscut.</figcaption></figure>`).join('');
+const board=[[500,'','Top'],[500,'','Top'],[500,'','Top'],[500,'R','Rip'],[500,'R','Rip'],[500,'R','Rip'],[500,'R','Rip']];
+document.getElementById('board').innerHTML=board.map(([w,c,l])=>`<div class="seg ${c}" style="width:${w/5000*100}%">${l}</div>`).join('');
+}
+</script>
+</body>
+</html>
