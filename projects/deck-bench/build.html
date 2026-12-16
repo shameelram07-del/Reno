@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build mode · Deck bench · Reno</title>
+<meta name="theme-color" content="#0E1114">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+body{min-height:100dvh;display:flex;flex-direction:column}
+.app{width:100%;max-width:560px;margin:0 auto;padding:16px 20px calc(96px + env(safe-area-inset-bottom));flex:1;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+.top a{color:var(--dim);text-decoration:none;font-size:15px;padding:10px 0}
+.head{display:flex;gap:18px;align-items:center}
+.head .t{font:700 clamp(22px,6vw,28px)/1.12 var(--display)}
+.head .time{color:var(--amber);font-size:14px;margin-top:6px}
+.step{display:flex;flex-direction:column;gap:14px;flex:1}
+.step p{font-size:17px;line-height:1.6;color:var(--dim)}
+.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.tools span{padding:7px 13px;border-radius:999px;background:var(--panel2);font-size:14px}
+.thumb{margin-top:auto;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.ctrl{display:flex;gap:10px}
+.ctrl button{min-height:56px;border-radius:14px;font:600 17px var(--body);cursor:pointer}
+.ctrl .back{flex:1;border:1.5px solid var(--line2);background:transparent;color:var(--ink)}
+.ctrl .next{flex:2;border:0;background:var(--amber);color:var(--bg);font-weight:700}
+.ctrl button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots button{width:28px;height:28px;padding:0;border-radius:50%;border:1.5px solid var(--line2);background:transparent;color:var(--mute);font:600 11px var(--body);cursor:pointer}
+.dots button.done{background:var(--amber);border-color:var(--amber);color:var(--bg)}
+.dots button[aria-current]{border-color:var(--ink);color:var(--ink)}
+.dots button.done[aria-current]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:rgba(14,17,20,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 8px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);z-index:20}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;color:var(--mute);text-decoration:none;font-size:12px}
+.tabbar a[aria-current]{color:var(--amber);font-weight:600}
+.donebox{text-align:center;padding:24px 0}
+</style>
+</head>
+<body>
+<main class="app">
+<div class="top"><a href="./">← Deck bench</a><span class="small">Build mode</span></div>
+
+<section class="card pad head" aria-live="polite">
+<svg class="ring" id="ring" width="104" height="104" viewBox="0 0 120 120" role="img" aria-label="0 percent done" style="flex:none"><circle cx="60" cy="60" r="50" fill="none" stroke="#22282E" stroke-width="11"/><circle class="fg" cx="60" cy="60" r="50" fill="none" stroke="#FFB45C" stroke-width="11" stroke-linecap="round" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700" fill="#E9E6E1">0%</text></svg>
+<div><div class="small" id="num">Step 1 of 13</div><div class="t" id="title">Get the plywood cut</div><div class="time" id="time"></div></div>
+</section>
+
+<section class="card pad step">
+<p id="desc"></p>
+<div class="label">You’ll need</div>
+<div class="tools" id="tools"></div>
+<div class="thumb" id="thumb"></div>
+<div class="small" id="where"></div>
+</section>
+
+<div class="ctrl">
+<button class="back" type="button" id="back">Back</button>
+<button class="next" type="button" id="next">Done, next step</button>
+</div>
+<nav class="dots" id="dots" aria-label="Jump to a step"></nav>
+</main>
+
+<nav class="tabbar" aria-label="Sections">
+<a href="build.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Build</a>
+<a href="./#cuts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M14 5v14M3 12h11" stroke-dasharray="3 2"/></svg>Cuts</a>
+<a href="./#shop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h2l2 11h11l2-8H7"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Shop</a>
+<a href="./#model"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>3D</a>
+</nav>
+
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/bench-data.js"></script>
+<script src="../../assets/js/bench-svg.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const S = BENCH.steps;
+  let done = Reno.store.get('bench:steps', []);
+  let i = Reno.store.get('bench:at', null);
+  if (i == null) { i = S.findIndex((s, k) => !done[k]); if (i < 0) i = S.length - 1; }
+  const where = ['', 'This stage: the plinth', 'This stage: the boxes', 'This stage: the doors', 'Last stage: cushions, tables and glow'];
+
+  function render() {
+    const s = S[i];
+    $('num').textContent = `Step ${i + 1} of ${S.length}`;
+    $('title').textContent = s.t;
+    $('time').textContent = s.time;
+    $('desc').textContent = s.d;
+    $('tools').innerHTML = s.tools.map((t) => `<span>${t}</span>`).join('');
+    $('thumb').innerHTML = benchSVG({ stage: s.stage, crop: true, hl: s.stage < 4, glow: true, uid: 'bm' });
+    $('where').textContent = where[s.stage] + (s.stage < 4 ? ' (outlined)' : '');
+    const n = S.filter((x, k) => done[k]).length;
+    Reno.ring($('ring'), n / S.length);
+    $('back').disabled = i === 0;
+    $('next').textContent = done[i] ? (i === S.length - 1 ? 'Finished' : 'Next step') : i === S.length - 1 ? 'Done, all finished' : 'Done, next step';
+    $('dots').innerHTML = S.map((x, k) => `<button type="button" data-k="${k}" class="${done[k] ? 'done' : ''}"${k === i ? ' aria-current="step"' : ''} aria-label="Step ${k + 1}: ${x.t}${done[k] ? ', done' : ''}">${k + 1}</button>`).join('');
+    Reno.store.set('bench:at', i);
+  }
+  $('next').addEventListener('click', () => {
+    done[i] = true; Reno.store.set('bench:steps', done);
+    if (i < S.length - 1) i++;
+    render(); scrollTo({ top: 0, behavior: Reno.still.matches ? 'auto' : 'smooth' });
+  });
+  $('back').addEventListener('click', () => { if (i > 0) { i--; render(); } });
+  $('dots').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { i = +b.dataset.k; render(); } });
+  addEventListener('pageshow', () => { done = Reno.store.get('bench:steps', []); render(); });
+  render();
+})();
+</script>
+</body>
+</html>
