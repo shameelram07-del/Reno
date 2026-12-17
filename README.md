@@ -1,4 +1,4 @@
-# Reno
+# OffCut
 
 Our place, one project at a time. A small website for home projects: plans, a 3D model, car-friendly cut plans, a shopping list to tick off in store, and a build mode for your phone.
 

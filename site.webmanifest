@@ -1,6 +1,6 @@
 {
-  "name": "Reno",
-  "short_name": "Reno",
+  "name": "OffCut",
+  "short_name": "OffCut",
   "description": "Home projects: plans, cut lists, shopping and build steps.",
   "start_url": "./index.html",
   "scope": "./",
