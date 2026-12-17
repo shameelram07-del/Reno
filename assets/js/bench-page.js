@@ -131,7 +131,7 @@ ${s.l.map(([t, x, y, f]) => `<text class="halo" x="${x}" y="${y}" text-anchor="m
   /* Build steps with saved ticks */
   let done = Reno.store.get('bench:steps', []);
   $('stepList').innerHTML = BENCH.steps.map((s, i) => `<li><label><input type="checkbox" data-i="${i}"${done[i] ? ' checked' : ''}>
-<span class="what"><b>${i + 1}. ${esc(s.t)}</b><small>${esc(s.d)}</small></span><span class="time">${esc(s.time)}</span></label></li>`).join('');
+<span class="what"><b>${i + 1}. ${esc(s.t)}</b><small>${esc(s.d)}</small></span><span class="time">${esc(s.time)}<a class="go" href="build.html?step=${i + 1}" aria-label="Start step ${i + 1} in build mode">Start ›</a></span></label></li>`).join('');
   $('stepList').addEventListener('change', (e) => {
     const i = e.target.dataset.i; if (i == null) return;
     done[i] = e.target.checked; Reno.store.set('bench:steps', done); updateProgress();

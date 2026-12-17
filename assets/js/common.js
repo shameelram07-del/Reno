@@ -56,5 +56,24 @@
     svg.setAttribute('aria-label', Math.round(frac * 100) + ' percent done');
   }
 
+  // Light up the nav and dock link for the section you're reading
+  const groups = [...document.querySelectorAll('.nav .links, .dock')].map((g) =>
+    [...g.querySelectorAll('a[href^="#"]')].map((a) => ({ a, t: document.querySelector(a.getAttribute('href')) })).filter((x) => x.t));
+  if (groups.some((g) => g.length)) {
+    let raf = 0;
+    const spy = () => {
+      raf = 0;
+      const line = innerHeight * 0.38, bottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      for (const g of groups) {
+        let on = null, best = -Infinity;
+        for (const x of g) { const t = x.t.getBoundingClientRect().top; if (t <= line && t > best) { best = t; on = x; } }
+        if (bottom) on = g.reduce((m, x) => (!m || x.t.getBoundingClientRect().top > m.t.getBoundingClientRect().top ? x : m), null);
+        for (const x of g) x === on ? x.a.setAttribute('aria-current', 'location') : x.a.removeAttribute('aria-current');
+      }
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(spy); }, { passive: true });
+    addEventListener('resize', spy); spy();
+  }
+
   window.Reno = { store, money, spotlight, ring, still };
 })();

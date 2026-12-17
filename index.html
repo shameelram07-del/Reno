@@ -19,7 +19,8 @@
 <style>
 .hero{position:relative;overflow:hidden}
 .hero .fade{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(14,17,20,.6) 34%,rgba(14,17,20,0) 62%);pointer-events:none}
-.hero header{position:relative;padding-top:clamp(40px,7vw,88px)}
+.hero header{position:relative;padding-top:calc(68px + clamp(40px,7vw,88px))}
+@media(hover:none){.hint,.hover-only{display:none}}
 .hero h1{max-width:12ch}
 .hero .stage{position:relative;height:clamp(300px,42vw,520px);margin-top:clamp(8px,2vw,24px)}
 .hero .stage .m3d{height:100%;border:0;border-radius:0;background:transparent}
@@ -51,12 +52,12 @@ a.pcard:hover,a.pcard:focus-visible{transform:translateY(-6px);border-color:var(
 .flow span{color:var(--mute);font-size:15px}
 </style>
 </head>
-<body>
+<body class="has-dock">
 <a class="skip" href="#projects">Skip to projects</a>
 
 <section class="hero wallbg" id="hero">
 <div class="fade"></div>
-<nav class="nav" aria-label="Main" style="position:relative;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none">
+<nav class="nav float" aria-label="Main">
 <div class="wrap">
 <a class="brand" href="./"><i></i>Reno</a>
 <div class="links"><a href="#projects">Projects</a><a href="#spend">Spend</a><a href="#how">How we build</a></div>
@@ -101,7 +102,7 @@ a.pcard:hover,a.pcard:focus-visible{transform:translateY(-6px);border-color:var(
 <div class="body">
 <div class="tags"><span class="chip on" id="benchStatus">Planning done</span><span class="chip">Deck</span></div>
 <h3>Deck storage bench</h3>
-<p class="mute" style="color:var(--dim)">3 m of charcoal plywood storage with cushions, pine side tables and an LED glow. Hover to watch it go together.</p>
+<p class="mute" style="color:var(--dim)">3 m of charcoal plywood storage with cushions, pine side tables and an LED glow. <span class="hover-only">Hover to watch it go together.</span></p>
 <div class="meta">
 <svg class="ring" id="benchRing" width="64" height="64" viewBox="0 0 120 120" role="img" aria-label="0 percent done"><circle cx="60" cy="60" r="50" fill="none" stroke="#22282E" stroke-width="12"/><circle class="fg" cx="60" cy="60" r="50" fill="none" stroke="#FFB45C" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)"/><text x="60" y="70" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="700" fill="#E9E6E1">0%</text></svg>
 <div><b id="benchBudget">$0.00</b> budget<br><span class="mute" id="benchNext">Next: buy materials</span></div>
@@ -141,6 +142,13 @@ a.pcard:hover,a.pcard:focus-visible{transform:translateY(-6px);border-color:var(
 
 <footer class="foot"><div class="wrap"><span>Reno · made at home, one sheet of ply at a time</span><span>Progress is saved in this browser only</span></div></footer>
 
+<nav class="dock" aria-label="Quick links">
+<a href="#hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg>Home</a>
+<a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Projects</a>
+<a class="build" href="projects/deck-bench/build.html"><span class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(40 12 12)" fill="currentColor" stroke="none"><rect x="5" y="2.5" width="14" height="6" rx="1.6"/><rect x="10.4" y="7.5" width="3.2" height="14.5" rx="1.6"/></g></svg></span>Build</a>
+<a href="#spend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Spend</a>
+<a href="#how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="5"/></svg>How</a>
+</nav>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
 <script src="assets/js/common.js"></script>
